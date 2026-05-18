@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurostim Gloves — Desain Alat & Komponen</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #f5f3ef;
+  --bg2: #ede9e2;
+  --bg3: #e4dfd5;
+  --ink: #1a1814;
+  --ink2: #5a5650;
+  --ink3: #9a958e;
+  --tens: #1a6bff;
+  --tens-l: #dde8ff;
+  --ems: #e85d20;
+  --ems-l: #fde8dc;
+  --teal: #0f8a6e;
+  --teal-l: #d4f0e8;
+  --amber: #c47a00;
+  --amber-l: #fdf0d0;
+  --red: #cc2222;
+  --border: rgba(26,24,20,0.12);
+  --border2: rgba(26,24,20,0.22);
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --shadow: 0 2px 16px rgba(26,24,20,0.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:14px; }
+
+.page { max-width:1080px; margin:0 auto; padding:36px 24px 80px; }
+
+/* HEADER */
+.hdr { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:44px; padding-bottom:20px; border-bottom:1.5px solid var(--border2); flex-wrap:wrap; }
+.hdr-left { }
+.hdr-eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ink3); margin-bottom:8px; }
+.hdr-title { font-family:var(--mono); font-size:30px; font-weight:500; color:var(--ink); line-height:1.15; }
+.hdr-title span { color:var(--tens); }
+.hdr-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+.pill { font-family:var(--mono); font-size:10px; padding:3px 9px; border-radius:2px; border:1px solid; }
+.pt { border-color:var(--tens); color:var(--tens); }
+.pe { border-color:var(--ems); color:var(--ems); }
+.pg { border-color:var(--border2); color:var(--ink3); }
+.hdr-right { font-family:var(--mono); font-size:11px; color:var(--ink3); text-align:right; line-height:2; }
+
+/* SECTION */
+.sec { margin-bottom:52px; }
+.sec-head { font-family:var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink3); margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:center; }
+.sec-num { color:var(--bg3); font-size:18px; font-weight:500; }
+
+/* DEVICE CANVAS */
+.device-canvas { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:28px; overflow-x:auto; margin-bottom:16px; }
+
+/* COMPONENT GRID */
+.comp-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:12px; margin-top:16px; }
+.comp-card { background:#fff; border:1px solid var(--border); border-radius:6px; padding:14px 16px; }
+.comp-card.tens-card { border-left:3px solid var(--tens); }
+.comp-card.ems-card { border-left:3px solid var(--ems); }
+.comp-card.pwr-card { border-left:3px solid var(--amber); }
+.comp-card.safe-card { border-left:3px solid var(--red); }
+.comp-card.wear-card { border-left:3px solid var(--teal); }
+.comp-card.sens-card { border-left:3px solid #8b5cf6; }
+.comp-ref { font-family:var(--mono); font-size:10px; color:var(--ink3); margin-bottom:4px; }
+.comp-name { font-family:var(--mono); font-size:12px; font-weight:500; color:var(--ink); margin-bottom:4px; }
+.comp-spec { font-size:11px; color:var(--ink2); line-height:1.5; }
+.comp-note { font-size:10px; color:var(--ink3); margin-top:6px; font-style:italic; }
+
+/* CALLOUT TABLE */
+.ctable { width:100%; border-collapse:collapse; font-size:12px; }
+.ctable th { font-family:var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); padding:7px 12px; text-align:left; background:var(--bg2); border-bottom:1px solid var(--border2); }
+.ctable td { padding:9px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+.ctable tr:hover td { background:var(--bg2); }
+.cref { font-family:var(--mono); font-size:11px; color:var(--teal); }
+.cname { font-weight:500; }
+.cspec { font-size:11px; color:var(--ink2); margin-top:2px; font-family:var(--mono); }
+.cwhy { font-size:11px; color:var(--ink3); }
+td.cqty { font-family:var(--mono); color:var(--amber); text-align:center; }
+td.cval { font-family:var(--mono); font-size:11px; text-align:right; color:var(--ink3); }
+.badge { font-family:var(--mono); font-size:9px; padding:2px 6px; border-radius:2px; margin-left:4px; }
+.b-safe { background:var(--ems-l); color:var(--ems); }
+.b-key { background:var(--teal-l); color:var(--teal); }
+.total-row td { background:var(--bg3); font-weight:500; border-top:1.5px solid var(--border2); }
+
+/* LEGEND */
+.leg { display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:10px; color:var(--ink3); margin-top:10px; }
+.legitem { display:flex; align-items:center; gap:5px; }
+.legdot { width:10px; height:10px; border-radius:1px; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-eyebrow">SIMK — Kelompok 2 FIK UI · Prototipe v1.0</div>
+    <div class="hdr-title">Neurostim <span>Gloves</span><br>Desain Fisik Alat</div>
+    <div class="hdr-pills">
+      <span class="pill pt">2× TENS</span>
+      <span class="pill pe">2× EMS</span>
+      <span class="pill pg">ESP32 BLE</span>
+      <span class="pill pg">1 Pasang Sarung Tangan</span>
+      <span class="pill pg">Baterai Li-ion</span>
+    </div>
+  </div>
+  <div class="hdr-right">
+    Ukuran modul: 85 × 55 × 28 mm<br>
+    Berat modul: &lt; 45 g<br>
+    Tegangan kerja: 3.7 V → 50–150 V<br>
+    Koneksi: Bluetooth BLE 5.0
+  </div>
+</div>
+
+<!-- SECTION 1: DESAIN ALAT LENGKAP (OVERVIEW) -->
+<div class="sec">
+  <div class="sec-head"><span class="sec-num">01</span> Tampilan Alat — Overview Sistem</div>
+  <div class="device-canvas">
+    <svg width="100%" viewBox="0 0 1020 560" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono, monospace">
+
+      <!-- Background subtle grid -->
+      <defs>
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1" fill="#d8d3ca"/>
+        </pattern>
+        <!-- Electrode gradient -->
+        <radialGradient id="egTENS" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1a6bff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a6bff" stop-opacity="0.05"/>
+        </radialGradient>
+        <radialGradient id="egEMS" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e85d20" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#e85d20" stop-opacity="0.05"/>
+        </radialGradient>
+      </defs>
+      <rect width="1020" height="560" fill="url(#dots)"/>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- LEFT: MODULE HOUSING (casing di pergelangan) -->
+      <!-- ═══════════════════════════════════════════ -->
+
+      <!-- Casing body -->
+      <rect x="42" y="80" width="200" height="120" rx="14" fill="#e8e3d8" stroke="#c0b9aa" stroke-width="1.5"/>
+      <!-- Top face panel -->
+      <rect x="50" y="88" width="184" height="104" rx="10" fill="#f0ece3" stroke="#d0c9bc" stroke-width="1"/>
+      <!-- Screen / OLED -->
+      <rect x="62" y="98" width="90" height="52" rx="5" fill="#1a1814" stroke="#3a3530" stroke-width="1"/>
+      <text x="107" y="117" text-anchor="middle" fill="#0f8a6e" font-size="8" font-weight="500">NEUROSTIM</text>
+      <text x="107" y="129" text-anchor="middle" fill="#aaa" font-size="7">TENS-1  ●●●○○</text>
+      <text x="107" y="140" text-anchor="middle" fill="#aaa" font-size="7">TENS-2  ●●●○○</text>
+      <text x="107" y="151" text-anchor="middle" fill="#e85d20" font-size="7">EMS-1   ●●●●○</text>
+      <!-- Buttons -->
+      <rect x="162" y="102" width="26" height="14" rx="3" fill="#1a6bff" stroke="#1050cc" stroke-width="0.5"/>
+      <text x="175" y="113" text-anchor="middle" fill="white" font-size="7" font-weight="500">MODE</text>
+      <rect x="162" y="122" width="26" height="14" rx="3" fill="#e85d20" stroke="#bb4010" stroke-width="0.5"/>
+      <text x="175" y="133" text-anchor="middle" fill="white" font-size="7" font-weight="500">STOP</text>
+      <rect x="162" y="142" width="26" height="14" rx="3" fill="#e8e3d8" stroke="#c0b9aa" stroke-width="0.5"/>
+      <text x="175" y="153" text-anchor="middle" fill="#5a5650" font-size="7">START</text>
+      <!-- LED strip -->
+      <circle cx="206" cy="105" r="5" fill="#22c55e" opacity="0.9"/>
+      <circle cx="206" cy="122" r="5" fill="#1a6bff" opacity="0.85"/>
+      <circle cx="206" cy="139" r="5" fill="#e85d20" opacity="0.7"/>
+      <circle cx="206" cy="156" r="5" fill="#888" opacity="0.4"/>
+      <!-- USB-C port -->
+      <rect x="67" y="158" width="22" height="8" rx="3" fill="#c0b9aa" stroke="#a09890" stroke-width="0.75"/>
+      <text x="78" y="165" text-anchor="middle" fill="#706a62" font-size="6">USB-C</text>
+      <!-- Side label -->
+      <text x="142" y="214" text-anchor="middle" fill="#9a958e" font-size="9">MODUL KONTROL</text>
+      <text x="142" y="226" text-anchor="middle" fill="#c0b9aa" font-size="8">85 × 55 × 28 mm</text>
+
+      <!-- Velcro strap top -->
+      <rect x="62" y="68" width="160" height="14" rx="4" fill="#c8c0b0" stroke="#b0a898" stroke-width="0.75"/>
+      <text x="142" y="79" text-anchor="middle" fill="#706a62" font-size="7">VELCRO STRAP</text>
+      <!-- Velcro strap bottom -->
+      <rect x="62" y="200" width="160" height="14" rx="4" fill="#c8c0b0" stroke="#b0a898" stroke-width="0.75"/>
+      <text x="142" y="211" text-anchor="middle" fill="#706a62" font-size="7">VELCRO STRAP</text>
+
+      <!-- Callout lines from module -->
+      <!-- OLED -->
+      <line x1="107" y1="88" x2="107" y2="58" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="4 3"/>
+      <circle cx="107" cy="58" r="2.5" fill="#9a958e"/>
+      <text x="50" y="52" fill="#5a5650" font-size="9">OLED 0.96" SSD1306</text>
+      <!-- Buttons -->
+      <line x1="188" y1="98" x2="230" y2="70" stroke="#1a6bff" stroke-width="0.75" stroke-dasharray="4 3"/>
+      <text x="234" y="66" fill="#1a6bff" font-size="9">SW-MODE</text>
+      <line x1="188" y1="129" x2="280" y2="129" stroke="#e85d20" stroke-width="0.75" stroke-dasharray="4 3"/>
+      <text x="284" y="133" fill="#e85d20" font-size="9">SW-STOP (E-Stop)</text>
+      <!-- LED -->
+      <line x1="211" y1="122" x2="300" y2="100" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="304" y="96" fill="#5a5650" font-size="9">LED RGB indikator</text>
+      <!-- USB -->
+      <line x1="78" y1="166" x2="42" y2="180" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="6" y="184" fill="#5a5650" font-size="9">USB-C charging</text>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CENTER: SARUNG TANGAN (PALMAR) -->
+      <!-- ═══════════════════════════════════════════ -->
+
+      <!-- Glove base palmar -->
+      <g transform="translate(370, 30)">
+        <!-- Wrist -->
+        <rect x="50" y="390" width="200" height="60" rx="12" fill="#e0d9ce" stroke="#c8bfb0" stroke-width="1.5"/>
+        <text x="150" y="427" text-anchor="middle" fill="#9a958e" font-size="9">Pergelangan tangan</text>
+
+        <!-- Palm body -->
+        <rect x="40" y="180" width="220" height="220" rx="20" fill="#e8e1d4" stroke="#c8bfb0" stroke-width="1.5"/>
+
+        <!-- Thumb -->
+        <rect x="14" y="230" width="42" height="90" rx="16" fill="#e0d9ce" stroke="#c8bfb0" stroke-width="1.5" transform="rotate(-18, 35, 275)"/>
+
+        <!-- Fingers -->
+        <rect x="56" y="70" width="40" height="130" rx="16" fill="#e8e1d4" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="108" y="54" width="42" height="148" rx="16" fill="#e8e1d4" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="162" y="62" width="40" height="138" rx="16" fill="#e8e1d4" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="212" y="82" width="36" height="118" rx="14" fill="#e8e1d4" stroke="#c8bfb0" stroke-width="1.5"/>
+
+        <!-- Knuckle lines -->
+        <line x1="60" y1="148" x2="92" y2="148" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="60" y1="118" x2="92" y2="118" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="112" y1="150" x2="146" y2="150" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="112" y1="116" x2="146" y2="116" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="166" y1="145" x2="198" y2="145" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="166" y1="116" x2="198" y2="116" stroke="#c8bfb0" stroke-width="0.75"/>
+        <line x1="216" y1="148" x2="244" y2="148" stroke="#c8bfb0" stroke-width="0.75"/>
+
+        <!-- Label PALMAR -->
+        <text x="150" y="24" text-anchor="middle" fill="#9a958e" font-size="10" font-weight="500">TELAPAK TANGAN</text>
+
+        <!-- E1: TENS Ch.1 — telapak (saraf medianus) -->
+        <circle cx="150" cy="310" r="30" fill="url(#egTENS)" stroke="#1a6bff" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <circle cx="150" cy="310" r="14" fill="#dde8ff" stroke="#1a6bff" stroke-width="1.5"/>
+        <text x="150" y="307" text-anchor="middle" fill="#1a6bff" font-size="9" font-weight="500">E1</text>
+        <text x="150" y="318" text-anchor="middle" fill="#1a6bff" font-size="7">TENS</text>
+
+        <!-- Kabel E1 ke pergelangan -->
+        <line x1="150" y1="324" x2="150" y2="390" stroke="#1a6bff" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+        <!-- E3: EMS Ch.1 — motor point fleksor jari -->
+        <circle cx="110" cy="220" r="28" fill="url(#egEMS)" stroke="#e85d20" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <circle cx="110" cy="220" r="13" fill="#fde8dc" stroke="#e85d20" stroke-width="1.5"/>
+        <text x="110" y="217" text-anchor="middle" fill="#e85d20" font-size="9" font-weight="500">E3</text>
+        <text x="110" y="228" text-anchor="middle" fill="#e85d20" font-size="7">EMS</text>
+
+        <!-- Kabel E3 -->
+        <line x1="110" y1="233" x2="110" y2="390" stroke="#e85d20" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+        <!-- Callout labels kiri (dari elektroda) -->
+        <line x1="120" y1="310" x2="-10" y2="310" stroke="#1a6bff" stroke-width="0.75" stroke-dasharray="3 2"/>
+        <circle cx="-13" cy="310" r="2.5" fill="#1a6bff"/>
+        <text x="-18" y="305" text-anchor="end" fill="#1a6bff" font-size="9">E1 — TENS Ch.1</text>
+        <text x="-18" y="317" text-anchor="end" fill="#9a958e" font-size="8">N. medianus</text>
+        <text x="-18" y="328" text-anchor="end" fill="#9a958e" font-size="8">80–150 Hz · 5–20 mA</text>
+
+        <line x1="82" y1="220" x2="-10" y2="220" stroke="#e85d20" stroke-width="0.75" stroke-dasharray="3 2"/>
+        <circle cx="-13" cy="220" r="2.5" fill="#e85d20"/>
+        <text x="-18" y="215" text-anchor="end" fill="#e85d20" font-size="9">E3 — EMS Ch.1</text>
+        <text x="-18" y="227" text-anchor="end" fill="#9a958e" font-size="8">M. flexor digitorum</text>
+        <text x="-18" y="238" text-anchor="end" fill="#9a958e" font-size="8">20–50 Hz · 20–60 mA</text>
+
+        <!-- Snap connectors di pergelangan -->
+        <circle cx="130" cy="405" r="5" fill="#1a6bff" stroke="#0044cc" stroke-width="0.75"/>
+        <circle cx="170" cy="405" r="5" fill="#e85d20" stroke="#bb4010" stroke-width="0.75"/>
+        <text x="130" y="420" text-anchor="middle" fill="#9a958e" font-size="7">snap</text>
+        <text x="170" y="420" text-anchor="middle" fill="#9a958e" font-size="7">snap</text>
+      </g>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- RIGHT: SARUNG TANGAN (DORSAL) -->
+      <!-- ═══════════════════════════════════════════ -->
+
+      <g transform="translate(660, 30)">
+        <!-- Wrist -->
+        <rect x="50" y="390" width="200" height="60" rx="12" fill="#e0d9ce" stroke="#c8bfb0" stroke-width="1.5"/>
+        <text x="150" y="427" text-anchor="middle" fill="#9a958e" font-size="9">Pergelangan tangan</text>
+
+        <!-- Dorsum body -->
+        <rect x="40" y="180" width="220" height="220" rx="20" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5"/>
+        <!-- Tendon lines (dorsum) -->
+        <line x1="76" y1="180" x2="76" y2="310" stroke="#c8bfb0" stroke-width="1" opacity="0.6"/>
+        <line x1="129" y1="180" x2="129" y2="320" stroke="#c8bfb0" stroke-width="1" opacity="0.6"/>
+        <line x1="182" y1="180" x2="182" y2="316" stroke="#c8bfb0" stroke-width="1" opacity="0.6"/>
+        <line x1="230" y1="182" x2="230" y2="312" stroke="#c8bfb0" stroke-width="1" opacity="0.6"/>
+
+        <!-- Fingers dorsal -->
+        <rect x="56" y="70" width="40" height="130" rx="16" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="108" y="54" width="42" height="148" rx="16" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="162" y="62" width="40" height="138" rx="16" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5"/>
+        <rect x="212" y="82" width="36" height="118" rx="14" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5"/>
+        <!-- Thumb dorsal -->
+        <rect x="14" y="230" width="42" height="90" rx="16" fill="#ddd6c8" stroke="#c8bfb0" stroke-width="1.5" transform="rotate(-18, 35, 275)"/>
+
+        <!-- Label DORSAL -->
+        <text x="150" y="24" text-anchor="middle" fill="#9a958e" font-size="10" font-weight="500">PUNGGUNG TANGAN</text>
+
+        <!-- E2: TENS Ch.2 — dorsum (saraf radialis) -->
+        <circle cx="150" cy="260" r="30" fill="url(#egTENS)" stroke="#1a6bff" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <circle cx="150" cy="260" r="14" fill="#dde8ff" stroke="#1a6bff" stroke-width="1.5"/>
+        <text x="150" y="257" text-anchor="middle" fill="#1a6bff" font-size="9" font-weight="500">E2</text>
+        <text x="150" y="268" text-anchor="middle" fill="#1a6bff" font-size="7">TENS</text>
+
+        <!-- E4: EMS Ch.2 — motor point extensor -->
+        <circle cx="150" cy="355" r="28" fill="url(#egEMS)" stroke="#e85d20" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <circle cx="150" cy="355" r="13" fill="#fde8dc" stroke="#e85d20" stroke-width="1.5"/>
+        <text x="150" y="352" text-anchor="middle" fill="#e85d20" font-size="9" font-weight="500">E4</text>
+        <text x="150" y="363" text-anchor="middle" fill="#e85d20" font-size="7">EMS</text>
+
+        <!-- Kabel E2 & E4 -->
+        <line x1="150" y1="274" x2="150" y2="325" stroke="#1a6bff" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="150" y1="368" x2="150" y2="390" stroke="#e85d20" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="148" y1="390" x2="128" y2="390" stroke="#1a6bff" stroke-width="1.5"/>
+
+        <!-- Snap -->
+        <circle cx="130" cy="405" r="5" fill="#1a6bff" stroke="#0044cc" stroke-width="0.75"/>
+        <circle cx="170" cy="405" r="5" fill="#e85d20" stroke="#bb4010" stroke-width="0.75"/>
+
+        <!-- Callout labels kanan -->
+        <line x1="180" y1="260" x2="310" y2="240" stroke="#1a6bff" stroke-width="0.75" stroke-dasharray="3 2"/>
+        <circle cx="313" cy="240" r="2.5" fill="#1a6bff"/>
+        <text x="318" y="236" fill="#1a6bff" font-size="9">E2 — TENS Ch.2</text>
+        <text x="318" y="248" fill="#9a958e" font-size="8">N. radialis</text>
+        <text x="318" y="259" fill="#9a958e" font-size="8">80–150 Hz · 5–20 mA</text>
+
+        <line x1="178" y1="355" x2="310" y2="340" stroke="#e85d20" stroke-width="0.75" stroke-dasharray="3 2"/>
+        <circle cx="313" cy="340" r="2.5" fill="#e85d20"/>
+        <text x="318" y="336" fill="#e85d20" font-size="9">E4 — EMS Ch.2</text>
+        <text x="318" y="348" fill="#9a958e" font-size="8">M. ext. carpi radialis</text>
+        <text x="318" y="359" fill="#9a958e" font-size="8">20–50 Hz · 20–60 mA</text>
+      </g>
+
+      <!-- ═══ TITLE LABELS ═══ -->
+      <text x="142" y="245" text-anchor="middle" fill="#1a6bff" font-size="10" font-weight="500">MODUL KONTROL</text>
+      <text x="142" y="258" text-anchor="middle" fill="#9a958e" font-size="9">di pergelangan tangan</text>
+      <text x="520" y="520" text-anchor="middle" fill="#9a958e" font-size="9">Tangan Kiri (contoh) — Telapak</text>
+      <text x="810" y="520" text-anchor="middle" fill="#9a958e" font-size="9">Tangan Kiri (contoh) — Punggung</text>
+
+      <!-- Connecting cable modul → glove -->
+      <path d="M 242 140 Q 350 140 370 200" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="305" y="135" fill="#9a958e" font-size="9">Kabel silikon 40cm</text>
+
+    </svg>
+  </div>
+  <div class="leg">
+    <div class="legitem"><div class="legdot" style="background:#1a6bff"></div> Elektroda TENS (sensorik)</div>
+    <div class="legitem"><div class="legdot" style="background:#e85d20"></div> Elektroda EMS (motorik)</div>
+    <div class="legitem"><div class="legdot" style="background:#c8bfb0"></div> Material sarung tangan</div>
+    <div class="legitem"><div class="legdot" style="background:#1a1814"></div> Modul kontrol</div>
+    <div class="legitem"><div class="legdot" style="background:#c8c0b0"></div> Velcro strap</div>
+  </div>
+</div>
+
+<!-- SECTION 2: EXPLODED VIEW MODUL -->
+<div class="sec">
+  <div class="sec-head"><span class="sec-num">02</span> Exploded View — Isi Modul Kontrol</div>
+  <div class="device-canvas">
+    <svg width="100%" viewBox="0 0 1020 420" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono, monospace">
+      <rect width="1020" height="420" fill="url(#dots)"/>
+
+      <!-- Layer labels left side -->
+      <text x="10" y="78" fill="#9a958e" font-size="9">Layer 1</text>
+      <text x="10" y="168" fill="#9a958e" font-size="9">Layer 2</text>
+      <text x="10" y="258" fill="#9a958e" font-size="9">Layer 3</text>
+      <text x="10" y="348" fill="#9a958e" font-size="9">Layer 4</text>
+
+      <!-- Layer lines -->
+      <line x1="48" y1="68" x2="48" y2="390" stroke="#e4dfd5" stroke-width="1"/>
+
+      <!-- ════ LAYER 1: Casing tutup atas ════ -->
+      <rect x="60" y="48" width="280" height="52" rx="8" fill="#e8e3d8" stroke="#c0b9aa" stroke-width="1.5"/>
+      <text x="200" y="72" text-anchor="middle" fill="#706a62" font-size="10" font-weight="500">Casing ABS (tutup atas)</text>
+      <text x="200" y="87" text-anchor="middle" fill="#9a958e" font-size="8.5">85×55×14mm · 3D print · dengan lubang OLED, tombol, LED, USB-C</text>
+      <!-- callout -->
+      <line x1="340" y1="74" x2="430" y2="74" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="434" y="70" fill="#5a5650" font-size="9">CASE-TOP</text>
+      <text x="434" y="82" fill="#9a958e" font-size="8">ABS · berat ~12g</text>
+
+      <!-- ════ LAYER 2: PCB utama ════ -->
+      <rect x="60" y="138" width="280" height="56" rx="6" fill="#2d5a27" stroke="#1a3a16" stroke-width="1.5"/>
+      <!-- PCB traces simplified -->
+      <line x1="80" y1="150" x2="320" y2="150" stroke="#4a8a40" stroke-width="0.75" opacity="0.5"/>
+      <line x1="80" y1="165" x2="320" y2="165" stroke="#4a8a40" stroke-width="0.75" opacity="0.5"/>
+      <line x1="80" y1="180" x2="320" y2="180" stroke="#4a8a40" stroke-width="0.75" opacity="0.5"/>
+      <!-- IC packages on PCB -->
+      <rect x="80" y="145" width="36" height="26" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="98" y="156" text-anchor="middle" fill="#aaa" font-size="6.5">ESP32</text>
+      <text x="98" y="165" text-anchor="middle" fill="#aaa" font-size="5.5">WROOM-32</text>
+      <rect x="128" y="148" width="24" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="140" y="161" text-anchor="middle" fill="#aaa" font-size="6">MT3608</text>
+      <rect x="162" y="148" width="22" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="173" y="161" text-anchor="middle" fill="#aaa" font-size="6">TP4056</text>
+      <rect x="194" y="148" width="22" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="205" y="161" text-anchor="middle" fill="#aaa" font-size="6">PC817×4</text>
+      <rect x="226" y="148" width="24" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="238" y="161" text-anchor="middle" fill="#aaa" font-size="6">INA219×4</text>
+      <rect x="260" y="148" width="22" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="271" y="161" text-anchor="middle" fill="#aaa" font-size="6">MPU6050</text>
+      <rect x="292" y="148" width="18" height="20" rx="2" fill="#1a1814" stroke="#3a3530" stroke-width="0.75"/>
+      <text x="301" y="161" text-anchor="middle" fill="#aaa" font-size="6">DS1803</text>
+      <!-- PCB label -->
+      <text x="200" y="203" text-anchor="middle" fill="#7ab870" font-size="9.5" font-weight="500">PCB Utama 2-layer FR4 — 70×50mm</text>
+      <!-- callout PCB -->
+      <line x1="340" y1="166" x2="430" y2="166" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="434" y="162" fill="#5a5650" font-size="9">PCB-MAIN</text>
+      <text x="434" y="174" fill="#9a958e" font-size="8">FR4 · 2-layer · soldermask hijau</text>
+      <text x="434" y="184" fill="#1a6bff" font-size="8">U1 ESP32-WROOM-32</text>
+      <text x="434" y="194" fill="#9a958e" font-size="8">U2 MT3608 · U3 TP4056</text>
+      <text x="434" y="204" fill="#9a958e" font-size="8">U4–U7 PC817 · U8–U11 INA219</text>
+      <text x="434" y="214" fill="#e85d20" font-size="8">Q1–Q2 IR2104+IRF540N (TENS)</text>
+      <text x="434" y="224" fill="#e85d20" font-size="8">Q3–Q4 L298N (EMS)</text>
+      <text x="434" y="234" fill="#9a958e" font-size="8">S1 MPU-6050 · RV1–RV4 DS1803</text>
+
+      <!-- ════ LAYER 3: Baterai + HV modul ════ -->
+      <rect x="60" y="228" width="130" height="56" rx="6" fill="#1a1814" stroke="#3a3530" stroke-width="1.5"/>
+      <text x="125" y="252" text-anchor="middle" fill="#f59e0b" font-size="9">Li-ion 18650 ×2</text>
+      <text x="125" y="265" text-anchor="middle" fill="#888" font-size="7.5">3.7V · 3000mAh</text>
+      <text x="125" y="277" text-anchor="middle" fill="#888" font-size="7.5">seri → 7.4V</text>
+      <!-- + dan - terminal -->
+      <circle cx="80" cy="245" r="6" fill="#f59e0b" stroke="#cc7700" stroke-width="0.75"/>
+      <text x="80" y="249" text-anchor="middle" fill="white" font-size="8">+</text>
+      <circle cx="170" cy="245" r="6" fill="#555" stroke="#333" stroke-width="0.75"/>
+      <text x="170" y="249" text-anchor="middle" fill="white" font-size="8">−</text>
+      <!-- Callout baterai -->
+      <line x1="190" y1="256" x2="430" y2="296" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="434" y="292" fill="#c47a00" font-size="9">BT1–BT2: Li-ion 18650</text>
+      <text x="434" y="303" fill="#9a958e" font-size="8">7.4V total (2S) · 3000mAh</text>
+      <text x="434" y="313" fill="#9a958e" font-size="8">dilindungi BMS TP4056</text>
+
+      <!-- HV modul -->
+      <rect x="202" y="228" width="138" height="56" rx="6" fill="#1e0a0a" stroke="#6a2020" stroke-width="1.5"/>
+      <text x="271" y="252" text-anchor="middle" fill="#f87171" font-size="9">HV ZVS Flyback</text>
+      <text x="271" y="265" text-anchor="middle" fill="#888" font-size="7.5">Input 7.4V → 50–150V</text>
+      <text x="271" y="277" text-anchor="middle" fill="#f87171" font-size="7.5">⚠ TEGANGAN TINGGI</text>
+      <!-- callout HV -->
+      <line x1="340" y1="256" x2="430" y2="256" stroke="#cc2222" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="434" y="252" fill="#cc2222" font-size="9">U12: ZVS Flyback Module</text>
+      <text x="434" y="263" fill="#9a958e" font-size="8">50–400V adjustable · arus limited</text>
+      <text x="434" y="273" fill="#9a958e" font-size="8">F1–F4 Polyfuse 100mA di output</text>
+
+      <!-- ════ LAYER 4: Casing bawah ════ -->
+      <rect x="60" y="318" width="280" height="52" rx="8" fill="#d8d3c8" stroke="#b8b0a0" stroke-width="1.5"/>
+      <text x="200" y="342" text-anchor="middle" fill="#706a62" font-size="10" font-weight="500">Casing ABS (dasar) + strap mount</text>
+      <text x="200" y="357" text-anchor="middle" fill="#9a958e" font-size="8.5">85×55×14mm · slot velcro strap · konektor output kabel elektroda ×4</text>
+      <!-- callout -->
+      <line x1="340" y1="344" x2="430" y2="344" stroke="#9a958e" stroke-width="0.75" stroke-dasharray="3 2"/>
+      <text x="434" y="340" fill="#5a5650" font-size="9">CASE-BOT</text>
+      <text x="434" y="352" fill="#9a958e" font-size="8">J1–J4: snap conn. output elektroda</text>
+      <text x="434" y="362" fill="#9a958e" font-size="8">VR1: velcro slot · berat ~12g</text>
+
+      <!-- Explode arrows -->
+      <line x1="200" y1="100" x2="200" y2="135" stroke="#c0b9aa" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+      <line x1="200" y1="194" x2="200" y2="225" stroke="#c0b9aa" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+      <line x1="200" y1="284" x2="200" y2="315" stroke="#c0b9aa" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 2L8 5L2 8" fill="none" stroke="#c0b9aa" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<!-- SECTION 3: TABEL KOMPONEN LENGKAP -->
+<div class="sec">
+  <div class="sec-head"><span class="sec-num">03</span> Daftar Komponen Lengkap (Bill of Materials)</div>
+
+  <!-- MCU -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:var(--tens-l);color:var(--tens);border-left:3px solid var(--tens);margin-bottom:1px">A — Mikrokontroler &amp; Komunikasi</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">U1</td><td><div class="cname">ESP32-WROOM-32<span class="badge b-key">MCU Utama</span></div><div class="cspec">Espressif · Dual-core 240MHz · BLE5 · WiFi · 16×PWM · ADC12bit</div></td><td><div class="cspec">Tegangan 3.3V · Flash 4MB · I2C/SPI/UART · 38 pin</div></td><td class="cwhy">Otak sistem. Proses BLE dari app, generate sinyal PWM 4 channel, baca sensor I2C</td><td class="cqty">1</td><td class="cval">Rp 65.000</td></tr>
+    <tr><td class="cref">U13</td><td><div class="cname">OLED SSD1306 0.96"</div><div class="cspec">I2C · 128×64 pixel · Monochrome</div></td><td><div class="cspec">VCC 3.3V · Addr 0x3C · I2C</div></td><td class="cwhy">Tampilkan status channel, intensitas, durasi sesi, dan ikon mode terapi</td><td class="cqty">1</td><td class="cval">Rp 22.000</td></tr>
+  </tbody></table></div>
+
+  <!-- POWER -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:var(--amber-l);color:var(--amber);border-left:3px solid var(--amber);margin-bottom:1px">B — Power Supply &amp; Baterai</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">BT1, BT2</td><td><div class="cname">Baterai Li-ion 18650</div><div class="cspec">Seri 2S → 7.4V output</div></td><td><div class="cspec">3.7V · 3000mAh · Imax 10A · Cutoff 2.5V</div></td><td class="cwhy">Sumber daya portabel. Diseri jadi 7.4V untuk efisiensi boost converter</td><td class="cqty">2</td><td class="cval">Rp 80.000</td></tr>
+    <tr><td class="cref">U2</td><td><div class="cname">BMS TP4056 + DW01</div><div class="cspec">Modul proteksi 2S</div></td><td><div class="cspec">Charge CC/CV 1A · Over-charge cutoff 4.2V · Korsleting protected</div></td><td class="cwhy">Proteksi baterai dari overcharge, overdischarge, dan short circuit</td><td class="cqty">1</td><td class="cval">Rp 15.000</td></tr>
+    <tr><td class="cref">U9</td><td><div class="cname">Regulator LDO AMS1117-3.3</div><div class="cspec">TO-223 · 1A</div></td><td><div class="cspec">Input 4.5–12V · Output 3.3V ± 1% · Dropout 1.2V</div></td><td class="cwhy">Supply 3.3V stabil untuk ESP32 dan semua IC logika lainnya</td><td class="cqty">1</td><td class="cval">Rp 5.000</td></tr>
+    <tr><td class="cref">J2</td><td><div class="cname">Konektor USB-C</div><div class="cspec">5V / 2A input</div></td><td><div class="cspec">Type-C receptacle · SMD · 5V in ke BMS</div></td><td class="cwhy">Port pengisian baterai dan upload firmware ESP32</td><td class="cqty">1</td><td class="cval">Rp 8.000</td></tr>
+    <tr><td class="cref">SW1</td><td><div class="cname">Saklar Geser SPDT</div><div class="cspec">Mini 2.54mm</div></td><td><div class="cspec">1A / 30V · slide mechanism</div></td><td class="cwhy">Saklar daya utama sistem ON/OFF</td><td class="cqty">1</td><td class="cval">Rp 3.000</td></tr>
+  </tbody></table></div>
+
+  <!-- HV -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:#fde8dc;color:var(--ems);border-left:3px solid var(--ems);margin-bottom:1px">C — Generator Tegangan Tinggi (HV Stage)</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">U7A, U7B</td><td><div class="cname">Boost Converter MT3608</div><div class="cspec">SOT-23 · Modul adjustable</div></td><td><div class="cspec">In 2–24V · Out 5–28V · Switching 1.2MHz · Eff 93% · 2A max</div></td><td class="cwhy">Step-up dari 7.4V ke ≈24V sebagai stage pertama sebelum flyback HV</td><td class="cqty">2</td><td class="cval">Rp 20.000</td></tr>
+    <tr><td class="cref">U8</td><td><div class="cname">Modul ZVS Flyback HV<span class="badge b-safe">⚠ HV</span></div><div class="cspec">Output 50–400V adjustable</div></td><td><div class="cspec">In 12–30V · Out 50–400V via trimpot · f 30–100kHz · Arus limited</div></td><td class="cwhy">Generator tegangan tinggi biphasic untuk memenuhi kebutuhan TENS 50–150V dan EMS 50–100V</td><td class="cqty">1</td><td class="cval">Rp 45.000</td></tr>
+    <tr><td class="cref">C1–C4</td><td><div class="cname">Kapasitor Film Polypropylene</div><div class="cspec">100nF / 400V</div></td><td><div class="cspec">±5% · Peak 600V · Pitch 10mm · Suhu -40 ~ +85°C</div></td><td class="cwhy">Filter high-frequency noise pada jalur output HV setiap channel</td><td class="cqty">4</td><td class="cval">Rp 16.000</td></tr>
+    <tr><td class="cref">RV1–RV4</td><td><div class="cname">Potensiometer Digital DS1803</div><div class="cspec">Dual 10kΩ · SPI</div></td><td><div class="cspec">256 step · SPI · 5V · 100M siklus · DIP-14</div></td><td class="cwhy">Kontrol digital intensitas amplitudo setiap channel secara independen dari ESP32 via SPI</td><td class="cqty">4</td><td class="cval">Rp 60.000</td></tr>
+  </tbody></table></div>
+
+  <!-- SAFETY -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:#ffe4e4;color:var(--red);border-left:3px solid var(--red);margin-bottom:1px">D — Proteksi &amp; Isolasi Keamanan <span class="badge b-safe">KRITIS</span></div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">F1–F4</td><td><div class="cname">Polyfuse PPTC 100mA<span class="badge b-safe">⚠ Safety</span></div><div class="cspec">Self-resetting · SMD 1812</div></td><td><div class="cspec">Hold 100mA · Trip 200mA · Max 60V · Reset otomatis &lt;100ms</div></td><td class="cwhy">Batasi arus ke elektroda max 100mA. Self-reset — tidak perlu ganti jika ada gangguan</td><td class="cqty">4</td><td class="cval">Rp 12.000</td></tr>
+    <tr><td class="cref">U3–U6</td><td><div class="cname">Optocoupler PC817<span class="badge b-safe">⚠ Safety</span></div><div class="cspec">Isolasi galvanik 5kV RMS</div></td><td><div class="cspec">CTR 100–300% · Input LED 5–20mA · Output transistor 50V/150mA · DIP-4</div></td><td class="cwhy">Isolasi galvanik TOTAL antara jalur logika ESP32 (3.3V) dan jalur HV (50–150V). WAJIB ada</td><td class="cqty">4</td><td class="cval">Rp 8.000</td></tr>
+    <tr><td class="cref">R1–R8</td><td><div class="cname">Resistor Wirewound Pembatas Arus</div><div class="cspec">100Ω–1kΩ · Rating 2W</div></td><td><div class="cspec">Wirewound · ±5% · Axial · 2W · Nilai: 1kΩ untuk TENS, 100Ω untuk EMS</div></td><td class="cwhy">Batasi arus puncak ke elektroda: TENS max 20mA via 1kΩ, EMS max 60mA via 100Ω. Dua seri per channel</td><td class="cqty">8</td><td class="cval">Rp 10.000</td></tr>
+  </tbody></table></div>
+
+  <!-- DRIVER -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:var(--tens-l);color:var(--tens);border-left:3px solid var(--tens);margin-bottom:1px">E — Output Driver 4-Channel Stimulasi</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">Q1, Q2</td><td><div class="cname">Gate Driver IR2104 + MOSFET IRF540N</div><div class="cspec">H-bridge per channel TENS</div></td><td><div class="cspec">IR2104: 600V bootstrap driver · IRF540N: 100V/33A Rds(on) 44mΩ · TO-220</div></td><td class="cwhy">Driver biphasic balanced untuk TENS Ch.1 dan Ch.2. Pulsa simetris mencegah elektrolisis jaringan</td><td class="cqty">2 set</td><td class="cval">Rp 60.000</td></tr>
+    <tr><td class="cref">Q3, Q4</td><td><div class="cname">H-Bridge L298N</div><div class="cspec">Dual full H-bridge</div></td><td><div class="cspec">Max 46V / 2A per channel · Enable PWM · Biphasic output · DIP-15</div></td><td class="cwhy">Driver biphasic EMS Ch.1 dan Ch.2. Menghasilkan kontraksi otot via stimulasi motorik bolak-balik</td><td class="cqty">2</td><td class="cval">Rp 50.000</td></tr>
+  </tbody></table></div>
+
+  <!-- WEARABLE -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:var(--teal-l);color:var(--teal);border-left:3px solid var(--teal);margin-bottom:1px">F — Wearable — Sarung Tangan &amp; Elektroda</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">GL1</td><td><div class="cname">Sarung Tangan Lycra/Spandex</div><div class="cspec">Hypoallergenic · Breathable</div></td><td><div class="cspec">80% Nylon + 20% Spandex · Ukuran M adjustable · Jahitan reinforced di titik elektroda</div></td><td class="cwhy">Basis wearable elastis. Jahitan penguat cegah lepas saat kontraksi EMS kuat</td><td class="cqty">1 pasang</td><td class="cval">Rp 50.000</td></tr>
+    <tr><td class="cref">E1, E2</td><td><div class="cname">Elektroda Karbon TENS (3×4 cm)</div><div class="cspec">Flexible carbon-rubber · Reusable</div></td><td><div class="cspec">Impedansi &lt;200Ω saat pakai gel · Snap 3.5mm · Reusable &gt;50× · Hypoallergenic</div></td><td class="cwhy">Kontak sensorik TENS: E1 di telapak (N. medianus), E2 di dorsum (N. radialis)</td><td class="cqty">2</td><td class="cval">Rp 40.000</td></tr>
+    <tr><td class="cref">E3, E4</td><td><div class="cname">Elektroda Karbon EMS (4×5 cm)</div><div class="cspec">Ukuran lebih besar untuk motor point</div></td><td><div class="cspec">Coverage motor point lebih luas · Snap 3.5mm · Permukaan konduktif merata</div></td><td class="cwhy">Stimulasi motorik EMS: E3 motor point M.flexor digitorum, E4 M.extensor carpi radialis</td><td class="cqty">2</td><td class="cval">Rp 40.000</td></tr>
+    <tr><td class="cref">GEL1</td><td><div class="cname">Gel Elektroda Konduktif</div><div class="cspec">Water-based · pH netral</div></td><td><div class="cspec">Hypoallergenic · Non-irritant · Konduktivitas tinggi · 50ml tube</div></td><td class="cwhy">Kurangi impedansi kulit-elektroda. Distribusi arus merata, cegah hot-spot dan luka bakar</td><td class="cqty">1 tube</td><td class="cval">Rp 25.000</td></tr>
+    <tr><td class="cref">W1–W4</td><td><div class="cname">Kabel Silikon Fleksibel + Snap 3.5mm</div><div class="cspec">40cm · AWG24 · Isolasi 600V</div></td><td><div class="cspec">Silikon tahan tekuk · Snap female 3.5mm · Kode warna: biru=TENS, oranye=EMS</div></td><td class="cwhy">Hubungkan elektroda di sarung tangan ke modul di pergelangan. Silikon tahan bending berulang</td><td class="cqty">4</td><td class="cval">Rp 30.000</td></tr>
+    <tr><td class="cref">VR1</td><td><div class="cname">Velcro Strap 25mm</div><div class="cspec">Nylon hook-and-loop · 30cm</div></td><td><div class="cspec">Lebar 25mm · Adjustable · Nylon · Max 2kg · Breathable mesh</div></td><td class="cwhy">Fiksasi casing modul di pergelangan selama sesi terapi. Dapat disesuaikan ukurannya</td><td class="cqty">1 set</td><td class="cval">Rp 8.000</td></tr>
+  </tbody></table></div>
+
+  <!-- SENSOR -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:#f0eeff;color:#6d44cc;border-left:3px solid #8b5cf6;margin-bottom:1px">G — Sensor &amp; Feedback IoT</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">S1</td><td><div class="cname">IMU MPU-6050</div><div class="cspec">6-axis · I2C · DMP onboard</div></td><td><div class="cspec">Gyro ±250°/s · Accel ±2g · I2C 0x68 · 3.3V · Sampling 1kHz</div></td><td class="cwhy">Deteksi gerakan dan kontraksi tangan. Data dikirim ke app untuk monitoring ROM dan progres rehab</td><td class="cqty">1</td><td class="cval">Rp 25.000</td></tr>
+    <tr><td class="cref">S2–S5</td><td><div class="cname">Sensor Arus INA219</div><div class="cspec">12-bit ADC · I2C · ±1%</div></td><td><div class="cspec">Range 0–3.2A · Shunt 0.1Ω · Resolusi 0.1mA · Addr configurable A0/A1</div></td><td class="cwhy">Monitor arus aktual ke tiap elektroda secara real-time. Data untuk safety cutoff dan logging ke app</td><td class="cqty">4</td><td class="cval">Rp 80.000</td></tr>
+  </tbody></table></div>
+
+  <!-- PCB + CASING -->
+  <div style="margin-bottom:6px"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;background:var(--bg2);color:var(--ink3);border-left:3px solid var(--border2);margin-bottom:1px">H — PCB, Casing &amp; Komponen Pasif</div>
+  <table class="ctable"><thead><tr><th>Ref</th><th>Komponen</th><th>Spesifikasi</th><th>Fungsi dalam Sistem</th><th>Qty</th><th>~Harga</th></tr></thead><tbody>
+    <tr><td class="cref">PCB1</td><td><div class="cname">PCB Custom 2-layer FR4</div><div class="cspec">70×50mm · Soldermask hijau</div></td><td><div class="cspec">FR4 1.6mm · Copper 1oz · Clearance HV ≥2mm · Test point setiap net kritis</div></td><td class="cwhy">Rakitan semua komponen. Jalur HV dipisah dari logika dengan clearance minimum 2mm</td><td class="cqty">1</td><td class="cval">Rp 50.000</td></tr>
+    <tr><td class="cref">CASE1</td><td><div class="cname">Casing ABS 3D Print</div><div class="cspec">85×55×28mm · FDM 0.2mm layer</div></td><td><div class="cspec">ABS · Dinding 2mm · Lubang OLED, button, LED, USB-C, konektor kabel · Clip velcro</div></td><td class="cwhy">Housing modul elektronik di pergelangan. &lt;40g agar tidak ganggu gerakan rehabilitasi</td><td class="cqty">1</td><td class="cval">Rp 40.000</td></tr>
+    <tr><td class="cref">LED1</td><td><div class="cname">LED RGB 5mm</div><div class="cspec">Common cathode</div></td><td><div class="cspec">Merah=charging/fault · Hijau=siap · Biru=stimulasi aktif</div></td><td class="cwhy">Indikator status visual untuk pengguna lanjut usia yang tidak bisa baca OLED</td><td class="cqty">1</td><td class="cval">Rp 3.000</td></tr>
+    <tr><td class="cref">SW2</td><td><div class="cname">Tombol Taktil 6×6mm (MODE)</div><div class="cspec">50mA · 12V · 100K siklus</div></td><td><div class="cspec">6×6×4.3mm · Through-hole</div></td><td class="cwhy">Pilih mode terapi: TENS saja / EMS saja / kombinasi TENS+EMS</td><td class="cqty">1</td><td class="cval">Rp 2.000</td></tr>
+    <tr><td class="cref">SW3</td><td><div class="cname">Tombol Taktil 6×6mm (STOP)<span class="badge b-safe">⚠ Safety</span></div><div class="cspec">50mA · 12V · 100K siklus</div></td><td><div class="cspec">Emergency stop fisik — interrupt ESP32 GPIO0 · Active LOW</div></td><td class="cwhy">Emergency stop — hentikan SEMUA output segera. WAJIB selalu dapat diakses pengguna</td><td class="cqty">1</td><td class="cval">Rp 2.000</td></tr>
+    <tr><td class="cref">C5–C12</td><td><div class="cname">Kapasitor Decoupling</div><div class="cspec">100nF ceramic + 10µF electrolytic</div></td><td><div class="cspec">100nF 0805 dekat VCC pin setiap IC · 10µF 16V di supply utama</div></td><td class="cwhy">Stabilkan tegangan supply, filter noise switching boost converter dari jalur logika ESP32</td><td class="cqty">12</td><td class="cval">Rp 8.000</td></tr>
+    <tr><td class="cref">R9–R16</td><td><div class="cname">Resistor Pull-up/down 10kΩ</div><div class="cspec">0805 SMD · ±1%</div></td><td><div class="cspec">10kΩ · I2C pull-up SDA/SCL · GPIO default state · Enable pin driver</div></td><td class="cwhy">Pull-up I2C bus, pastikan pin tidak mengambang saat startup ESP32</td><td class="cqty">8</td><td class="cval">Rp 5.000</td></tr>
+    <tr><td class="cref">—</td><td><div class="cname">Komponen Pasif Lainnya</div><div class="cspec">Header, resistor SMD misc</div></td><td><div class="cspec">Header 2.54mm · Resistor 220Ω LED · Test points</div></td><td class="cwhy">Komponen pendukung perakitan dan debugging</td><td class="cqty">assorted</td><td class="cval">Rp 15.000</td></tr>
+  </tbody></table></div>
+
+  <!-- TOTAL -->
+  <table class="ctable"><tbody>
+    <tr class="total-row">
+      <td colspan="4" style="font-size:13px;font-family:var(--mono);letter-spacing:0.5px;">Total Estimasi Biaya — 1 Unit Prototipe Neurostim Gloves</td>
+      <td class="cqty" style="color:var(--ink);font-size:15px;">1 unit</td>
+      <td class="cval" style="font-size:15px;color:var(--ink);">~Rp 922.000</td>
+    </tr>
+  </tbody></table>
+  <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:8px;padding:8px 12px;background:var(--bg2);border-radius:4px;">
+    Harga kisaran Tokopedia/Shopee per Mei 2026. Belum termasuk biaya cetak PCB profesional (±Rp 80–150rb via JLCPCB), ongkos kirim, dan biaya cetak 3D casing.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="margin-top:40px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);">SIMK Neurostim Gloves · Kelompok 2 FIK UI 2025 · Desain Fisik Alat v1.0</div>
+  <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);">For Rehabilitation Purposes Only — Not a Certified Medical Device</div>
+</div>
+
+</div>
+</body>
+</html>
